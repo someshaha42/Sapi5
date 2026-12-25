@@ -1,0 +1,222 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/inter.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Bebas Neue";
+  src: url("/fonts/bebas_neue.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Permanent Marker";
+  src: url("/fonts/permanent_marker.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/jetbrains_mono.ttf") format("truetype");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  --s5-bg: #f6f8fa;
+  --s5-bg-mid: #f2f5f8;
+  --s5-deep: #eceff4;
+  --s5-bar: #ffffff;
+  --s5-surface: #ffffff;
+  --s5-elevated: #ebeef3;
+  --s5-recessed: #e8ecf2;
+  --s5-pressed: #dce2ec;
+  --s5-divider: #e2e7ef;
+  --s5-border: #d5dce6;
+  --s5-highlight: rgba(24, 29, 39, 0.08);
+
+  --s5-accent: #2563eb;
+  --s5-accent-deep: #1d4ed8;
+  --s5-accent-surface: #e8f0fe;
+  --s5-accent-glow: rgba(37, 99, 235, 0.14);
+
+  --s5-success: #16a34a;
+  --s5-success-surface: #e6f6ec;
+  --s5-danger: #dc2626;
+  --s5-danger-surface: #fdeaea;
+
+  --s5-text: #181d27;
+  --s5-text-secondary: #475569;
+  --s5-text-muted: #64748b;
+  --s5-on-accent: #ffffff;
+
+  --s5-checker-dark: #e2e7ee;
+  --s5-checker-light: #f8fafc;
+
+  --s5-timeline-bg: #f3f5f8;
+  --s5-timeline-slot: #e6ebf1;
+  --s5-timeline-ruler-text: #475569;
+  --s5-timeline-ruler-dot: #94a3b8;
+  --s5-timeline-timer-current: #181d27;
+  --s5-timeline-timer-total: #64748b;
+  --s5-timeline-playhead: #181d27;
+  --s5-timeline-selection: #2563eb;
+  --s5-timeline-notch: #ffffff;
+  --s5-timeline-gold: #d97706;
+  --s5-timeline-badge-bg: rgba(255, 255, 255, 0.88);
+  --s5-timeline-clip-border: rgba(24, 29, 39, 0.12);
+
+  --s5-audio-clip: #3b82f6;
+  --s5-audio-wave: #1e40af;
+  --s5-text-clip: #6366f1;
+  --s5-scrim: rgba(15, 23, 42, 0.4);
+  --s5-toolbar: rgba(255, 255, 255, 0.96);
+}
+
+.dark {
+  --s5-bg: #1e1e20;
+  --s5-bg-mid: #202023;
+  --s5-deep: #171719;
+  --s5-bar: #242427;
+  --s5-surface: #2a2a2e;
+  --s5-elevated: #3b3b40;
+  --s5-recessed: #323236;
+  --s5-pressed: #48484e;
+  --s5-divider: #3a3a3f;
+  --s5-border: #46464c;
+  --s5-highlight: rgba(255, 255, 255, 0.12);
+
+  --s5-accent: #4f8ff7;
+  --s5-accent-deep: #3b74d8;
+  --s5-accent-surface: rgba(107, 162, 255, 0.24);
+  --s5-accent-glow: rgba(79, 143, 247, 0.18);
+
+  --s5-success: #4ade80;
+  --s5-success-surface: #1d3a2a;
+  --s5-danger: #f87171;
+  --s5-danger-surface: #3f2022;
+
+  --s5-text: #f2f2f4;
+  --s5-text-secondary: #c2c4ca;
+  --s5-text-muted: #8e929b;
+  --s5-on-accent: #ffffff;
+
+  --s5-checker-dark: #232326;
+  --s5-checker-light: #2e2e33;
+
+  --s5-timeline-bg: #1a1a1c;
+  --s5-timeline-slot: #2e2e32;
+  --s5-timeline-ruler-text: #a7abb4;
+  --s5-timeline-ruler-dot: #5d6068;
+  --s5-timeline-timer-current: #f2f2f4;
+  --s5-timeline-timer-total: #8e929b;
+  --s5-timeline-playhead: #f2f2f4;
+  --s5-timeline-selection: #4f8ff7;
+  --s5-timeline-notch: #1a1a1c;
+  --s5-timeline-gold: #f59e0b;
+  --s5-timeline-badge-bg: rgba(30, 30, 32, 0.85);
+  --s5-timeline-clip-border: rgba(255, 255, 255, 0.15);
+
+  --s5-audio-clip: #3b82f6;
+  --s5-audio-wave: #93c5fd;
+  --s5-text-clip: #818cf8;
+  --s5-scrim: rgba(0, 0, 0, 0.6);
+  --s5-toolbar: rgba(36, 36, 39, 0.94);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: var(--s5-bg);
+    color: var(--s5-text);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior: none;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+}
+
+.font-mono-tabular {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.checkerboard-bg {
+  background-image:
+    linear-gradient(45deg, var(--s5-checker-dark) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--s5-checker-dark) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--s5-checker-dark) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--s5-checker-dark) 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+  background-color: var(--s5-checker-light);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom flat tactile slider matching Theme.kt */
+input[type="range"].s5-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 22px;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].s5-slider:focus {
+  outline: none;
+}
+
+input[type="range"].s5-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--s5-elevated);
+}
+
+input[type="range"].s5-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -6px;
+  border-radius: 999px;
+  background: var(--s5-accent);
+  border: 2px solid var(--s5-bar);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+input[type="range"].s5-slider::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--s5-elevated);
+}
+
+input[type="range"].s5-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--s5-accent);
+  border: 2px solid var(--s5-bar);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
